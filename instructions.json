@@ -1,0 +1,216 @@
+{
+  "project_name": "Stock Exchange Order Book System",
+  "project_type": "Java Console Application",
+  "language": "Java",
+  "main_goal": "Develop a simple but well-structured stock exchange order book and order matching system for a Data Structures course project. The project must clearly demonstrate the use of core data structures such as PriorityQueue, HashMap, LinkedList, Stack, Array/List, Set, TreeMap/BST-like ordered structure, and optionally Graph.",
+  "important_requirement": "Create and continuously update a file named progress.json in the project root. After every major development phase, update this file with completed tasks, created/modified files, used data structures, current status, and next planned step.",
+  "project_description": "This project simulates a basic stock exchange order book. Users can add buy and sell limit orders for stocks. The system stores buy orders and sell orders separately, applies price-time priority, automatically matches compatible orders, records completed trades, supports order search and cancellation, and provides simple performance comparison between different data structure approaches.",
+  "technical_scope": {
+    "application_type": "Console-based Java application",
+    "interface": "Text menu using Scanner",
+    "persistence": "No database is required. Use in-memory data structures.",
+    "architecture": "Use a clean layered structure with model, service, datastructure/util, and main packages.",
+    "java_version": "Java 17 or compatible"
+  },
+  "core_orderbook_logic": {
+    "buy_order_priority": "Buy orders must be prioritized by highest price first. If prices are equal, earlier timestamp/order sequence has priority.",
+    "sell_order_priority": "Sell orders must be prioritized by lowest price first. If prices are equal, earlier timestamp/order sequence has priority.",
+    "matching_rule": "A buy order can match with a sell order if buyPrice >= sellPrice.",
+    "partial_fill": "If two matching orders have different quantities, execute the matched quantity and keep the remaining quantity of the partially filled order in the order book.",
+    "full_fill": "If both orders have the same quantity, both are removed from the order book after trade execution.",
+    "trade_price_rule": "Use the resting order price as the executed trade price. For example, if a new buy order matches an existing sell order, the trade price is the sell order price."
+  },
+  "required_data_structures": {
+    "PriorityQueue": "Use for buyOrders and sellOrders. Buy side should behave like a max-heap by price. Sell side should behave like a min-heap by price.",
+    "HashMap": "Use orderMap to access orders by orderId in O(1)-like time for search and cancellation.",
+    "LinkedList": "Use for tradeHistory to store completed trades in chronological order.",
+    "Stack": "Use for undoHistory or recentActions. At minimum, store the last added order or last cancelled order as an action history.",
+    "ArrayList_or_Array": "Use for sample test data generation, reporting, and performance test result storage.",
+    "Set": "Use to store unique stock symbols and unique usernames.",
+    "TreeMap_or_BST_like_structure": "Use for price level summary. For each stock symbol, show aggregated quantities by price level using TreeMap.",
+    "Graph_optional": "Create a simple user trade graph where each user is a node and a trade between buyer and seller is an edge. This can be used in reporting to show who traded with whom."
+  },
+  "project_structure": {
+    "src/main/java/model/Order.java": "Represents an order with fields: id, username, symbol, type, price, quantity, originalQuantity, timestamp, status.",
+    "src/main/java/model/OrderType.java": "Enum with BUY and SELL.",
+    "src/main/java/model/OrderStatus.java": "Enum with ACTIVE, PARTIALLY_FILLED, FILLED, CANCELLED.",
+    "src/main/java/model/Trade.java": "Represents a completed trade with fields: tradeId, buyOrderId, sellOrderId, buyerUsername, sellerUsername, symbol, price, quantity, timestamp.",
+    "src/main/java/model/Action.java": "Represents a simple action history item for Stack usage.",
+    "src/main/java/service/OrderBookService.java": "Main service for adding orders, matching orders, cancelling orders, searching orders, and displaying the order book.",
+    "src/main/java/service/PerformanceService.java": "Runs performance tests comparing ArrayList-based and PriorityQueue/HashMap-based approaches.",
+    "src/main/java/service/ReportService.java": "Prints summaries such as best bid, best ask, spread, trade history, price levels, and user statistics.",
+    "src/main/java/util/InputHelper.java": "Handles safe console input methods.",
+    "src/main/java/Main.java": "Contains the main menu and starts the application.",
+    "progress.json": "Tracks development progress."
+  },
+  "development_phases": [
+    {
+      "phase": 1,
+      "title": "Project Setup and Basic Models",
+      "tasks": [
+        "Create the Java project structure.",
+        "Create model package.",
+        "Implement OrderType enum with BUY and SELL.",
+        "Implement OrderStatus enum with ACTIVE, PARTIALLY_FILLED, FILLED, CANCELLED.",
+        "Implement Order class.",
+        "Implement Trade class.",
+        "Implement Action class for Stack-based action history.",
+        "Create Main class with a temporary startup message.",
+        "Create progress.json and write the completion status of Phase 1."
+      ]
+    },
+    {
+      "phase": 2,
+      "title": "Order Book Data Structures",
+      "tasks": [
+        "Create OrderBookService.",
+        "Inside OrderBookService, define PriorityQueue<Order> buyOrders.",
+        "Define PriorityQueue<Order> sellOrders.",
+        "Define HashMap<Integer, Order> orderMap.",
+        "Define LinkedList<Trade> tradeHistory.",
+        "Define Stack<Action> actionHistory.",
+        "Define Set<String> symbols and Set<String> users.",
+        "Define TreeMap<Double, Integer> or a symbol-based TreeMap structure for price level summaries.",
+        "Implement comparators for buy and sell priority rules.",
+        "Update progress.json after Phase 2."
+      ]
+    },
+    {
+      "phase": 3,
+      "title": "Add Order and Matching Engine",
+      "tasks": [
+        "Implement addOrder(Order order).",
+        "When a BUY order is added, try to match it with the best SELL order while buyPrice >= sellPrice.",
+        "When a SELL order is added, try to match it with the best BUY order while buyPrice >= sellPrice.",
+        "Implement partial fill logic.",
+        "Implement full fill logic.",
+        "Create Trade records whenever a match occurs.",
+        "Store completed trades in LinkedList tradeHistory.",
+        "If an order still has remaining quantity after matching, insert it into the correct PriorityQueue.",
+        "Store active orders in HashMap orderMap.",
+        "Update order statuses correctly.",
+        "Update progress.json after Phase 3."
+      ]
+    },
+    {
+      "phase": 4,
+      "title": "Search, Cancel, and Display Features",
+      "tasks": [
+        "Implement searchOrderById(int orderId) using HashMap.",
+        "Implement cancelOrder(int orderId).",
+        "Cancelled orders should be marked CANCELLED in orderMap.",
+        "Because Java PriorityQueue does not support efficient direct removal, handle cancelled orders with lazy deletion: when polling from queues, skip orders with CANCELLED or FILLED status.",
+        "Implement displayBuyOrders().",
+        "Implement displaySellOrders().",
+        "Implement displayOrderBook() showing buy and sell sides clearly.",
+        "Implement displayTradeHistory().",
+        "Update progress.json after Phase 4."
+      ]
+    },
+    {
+      "phase": 5,
+      "title": "Console Menu Interface",
+      "tasks": [
+        "Create a clear text-based menu in Main.java.",
+        "Menu options should include: Add Buy Order, Add Sell Order, Display Order Book, Search Order by ID, Cancel Order, Show Trade History, Show Best Bid/Ask, Show Price Levels, Show Performance Test, Exit.",
+        "Use Scanner or InputHelper for safe user input.",
+        "Validate inputs such as price > 0 and quantity > 0.",
+        "Keep the UI simple and understandable for a course presentation.",
+        "Update progress.json after Phase 5."
+      ]
+    },
+    {
+      "phase": 6,
+      "title": "Reports and Data Structure Demonstrations",
+      "tasks": [
+        "Implement ReportService.",
+        "Show best bid and best ask.",
+        "Calculate spread as bestAsk - bestBid if both exist.",
+        "Show total traded volume.",
+        "Show unique users using Set.",
+        "Show unique stock symbols using Set.",
+        "Show price level summary using TreeMap.",
+        "Optionally create a simple user trade graph report showing buyer-seller relations.",
+        "Update progress.json after Phase 6."
+      ]
+    },
+    {
+      "phase": 7,
+      "title": "Performance Comparison",
+      "tasks": [
+        "Create PerformanceService.",
+        "Generate random orders for small, medium, and large datasets: 100, 1000, and 10000 orders.",
+        "Compare a naive ArrayList-based search/matching approach with the PriorityQueue + HashMap approach.",
+        "Measure execution time using System.nanoTime().",
+        "Compare at least these operations: add order, search order by ID, cancel order, best order retrieval.",
+        "Print results as a simple table in the console.",
+        "Explain Big-O complexity in code comments.",
+        "Update progress.json after Phase 7."
+      ]
+    },
+    {
+      "phase": 8,
+      "title": "Code Cleanup and Final Documentation Helpers",
+      "tasks": [
+        "Add meaningful comments to important methods.",
+        "Make the code readable and modular.",
+        "Add sample data loading option to quickly demonstrate the system.",
+        "Create README.md explaining how to run the project, which data structures are used, and what each menu option does.",
+        "Update progress.json with final project status."
+      ]
+    }
+  ],
+  "menu_example": [
+    "1 - Add Buy Order",
+    "2 - Add Sell Order",
+    "3 - Display Order Book",
+    "4 - Search Order by ID",
+    "5 - Cancel Order",
+    "6 - Show Trade History",
+    "7 - Show Best Bid / Best Ask",
+    "8 - Show Price Level Summary",
+    "9 - Run Performance Test",
+    "10 - Load Sample Data",
+    "0 - Exit"
+  ],
+  "expected_console_example": {
+    "orderbook_display": "BUY ORDERS                               SELL ORDERS\nPrice     Quantity     User              Price     Quantity     User\n105.00    10           Ali               106.00    5            Ayse\n103.00    20           Mehmet            108.00    15           Zeynep",
+    "trade_example": "TRADE EXECUTED: ABC | Price: 100.00 | Quantity: 5 | Buyer: Ali | Seller: Ayse"
+  },
+  "important_implementation_notes": [
+    "Do not use a database.",
+    "Do not overcomplicate the project with GUI.",
+    "Focus on data structures and algorithmic behavior.",
+    "Keep the project suitable for a Data Structures course.",
+    "Every important data structure must have a clear purpose in the system.",
+    "Use lazy deletion for cancelled orders in PriorityQueue.",
+    "Make the order IDs auto-incremented.",
+    "Use timestamp or sequenceNumber to preserve time priority.",
+    "Keep all code clean, readable, and separated into logical classes.",
+    "The project should compile and run without external libraries."
+  ],
+  "progress_json_format": {
+    "project_name": "Stock Exchange Order Book System",
+    "current_phase": "Phase name or number",
+    "completed_phases": [],
+    "created_files": [],
+    "modified_files": [],
+    "used_data_structures": [],
+    "completed_tasks": [],
+    "next_steps": [],
+    "status": "in_progress | completed"
+  },
+  "final_output_expectations": [
+    "A working Java console application.",
+    "Clean project structure.",
+    "Order matching system with price-time priority.",
+    "Search and cancellation using HashMap.",
+    "Trade history using LinkedList.",
+    "Action history using Stack.",
+    "Price level summary using TreeMap.",
+    "Unique users and symbols using Set.",
+    "Performance comparison between naive and optimized approaches.",
+    "A continuously updated progress.json file.",
+    "README.md explaining how to run and present the project."
+  ]
+}
