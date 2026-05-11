@@ -16,7 +16,7 @@ public class InputHelper {
             try {
                 return Integer.parseInt(input);
             } catch (NumberFormatException exception) {
-                System.out.println("Please enter a valid integer.");
+                System.out.println("L\u00fctfen ge\u00e7erli bir tam say\u0131 girin.");
             }
         }
     }
@@ -27,7 +27,7 @@ public class InputHelper {
             if (value > 0) {
                 return value;
             }
-            System.out.println("Value must be greater than 0.");
+            System.out.println("De\u011fer 0'dan b\u00fcy\u00fck olmal\u0131d\u0131r.");
         }
     }
 
@@ -40,9 +40,9 @@ public class InputHelper {
                 if (value > 0) {
                     return value;
                 }
-                System.out.println("Value must be greater than 0.");
+                System.out.println("De\u011fer 0'dan b\u00fcy\u00fck olmal\u0131d\u0131r.");
             } catch (NumberFormatException exception) {
-                System.out.println("Please enter a valid decimal number.");
+                System.out.println("L\u00fctfen ge\u00e7erli bir ondal\u0131kl\u0131 say\u0131 girin.");
             }
         }
     }
@@ -54,7 +54,7 @@ public class InputHelper {
             if (!value.isEmpty()) {
                 return value;
             }
-            System.out.println("Input cannot be empty.");
+            System.out.println("Giri\u015f bo\u015f olamaz.");
         }
     }
 }

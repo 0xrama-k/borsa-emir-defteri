@@ -18,9 +18,9 @@ public class PerformanceService {
 
     public void runPerformanceTest() {
         System.out.println();
-        System.out.println("Performance Test");
+        System.out.println("Performans Testi");
         System.out.printf("%-10s %-18s %-18s %-18s %-18s%n",
-                "Orders", "Naive Add(ns)", "Fast Add(ns)", "Naive Search(ns)", "Fast Search(ns)");
+                "Emir", "Basit Ekle(ns)", "H\u0131zl\u0131 Ekle(ns)", "Basit Ara(ns)", "H\u0131zl\u0131 Ara(ns)");
 
         for (int size : DATASET_SIZES) {
             List<Order> sampleOrders = generateOrders(size);
@@ -35,8 +35,8 @@ public class PerformanceService {
         }
 
         System.out.println();
-        System.out.println("Big-O note: ArrayList search/cancel is O(n), HashMap lookup is O(1) average,");
-        System.out.println("PriorityQueue best order retrieval is O(1), and PriorityQueue insert is O(log n).");
+        System.out.println("Big-O notu: ArrayList arama/iptal O(n), HashMap eri\u015fimi ortalama O(1),");
+        System.out.println("PriorityQueue en iyi emir eri\u015fimi O(1), PriorityQueue ekleme ise O(log n).");
     }
 
     private List<Order> generateOrders(int size) {

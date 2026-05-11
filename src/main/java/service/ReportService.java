@@ -19,24 +19,24 @@ public class ReportService {
         Optional<Order> bestAsk = orderBookService.getBestAsk();
 
         System.out.println();
-        System.out.println("Best Bid / Ask");
-        System.out.println("Best Bid: " + bestBid.map(this::formatOrder).orElse("None"));
-        System.out.println("Best Ask: " + bestAsk.map(this::formatOrder).orElse("None"));
+        System.out.println("En \u0130yi Al\u0131\u015f / Sat\u0131\u015f");
+        System.out.println("En \u0130yi Al\u0131\u015f: " + bestBid.map(this::formatOrder).orElse("Yok"));
+        System.out.println("En \u0130yi Sat\u0131\u015f: " + bestAsk.map(this::formatOrder).orElse("Yok"));
 
         if (bestBid.isPresent() && bestAsk.isPresent()) {
             double spread = bestAsk.get().getPrice() - bestBid.get().getPrice();
-            System.out.printf("Spread: %.2f%n", spread);
+            System.out.printf("Fark: %.2f%n", spread);
         } else {
-            System.out.println("Spread: Not available");
+            System.out.println("Fark: Hesaplanam\u0131yor");
         }
     }
 
     public void showPriceLevels() {
         System.out.println();
-        System.out.println("Buy Price Levels");
+        System.out.println("Al\u0131\u015f Fiyat Seviyeleri");
         printLevels(orderBookService.getBuyPriceLevels(), true);
         System.out.println();
-        System.out.println("Sell Price Levels");
+        System.out.println("Sat\u0131\u015f Fiyat Seviyeleri");
         printLevels(orderBookService.getSellPriceLevels(), false);
     }
 
@@ -46,17 +46,17 @@ public class ReportService {
                 .sum();
 
         System.out.println();
-        System.out.println("Market Summary");
-        System.out.println("Total traded volume: " + totalVolume);
-        System.out.println("Unique users: " + orderBookService.getUsers());
-        System.out.println("Unique stock symbols: " + orderBookService.getSymbols());
+        System.out.println("Piyasa \u00d6zeti");
+        System.out.println("Toplam i\u015flem hacmi: " + totalVolume);
+        System.out.println("Benzersiz kullan\u0131c\u0131lar: " + orderBookService.getUsers());
+        System.out.println("Benzersiz hisse sembolleri: " + orderBookService.getSymbols());
     }
 
     public void showUserTradeGraph() {
         System.out.println();
-        System.out.println("User Trade Graph");
+        System.out.println("Kullan\u0131c\u0131 \u0130\u015flem Graf\u0131");
         if (orderBookService.getUserTradeGraph().isEmpty()) {
-            System.out.println("No user trade relations yet.");
+            System.out.println("Hen\u00fcz kullan\u0131c\u0131 i\u015flem ili\u015fkisi yok.");
             return;
         }
 
@@ -67,7 +67,7 @@ public class ReportService {
                 if (!first) {
                     System.out.print(", ");
                 }
-                System.out.print(edge.getKey() + " (" + edge.getValue() + " shares)");
+                System.out.print(edge.getKey() + " (" + edge.getValue() + " adet)");
                 first = false;
             }
             System.out.println();
@@ -76,7 +76,7 @@ public class ReportService {
 
     private void printLevels(Map<String, TreeMap<Double, Integer>> levels, boolean descending) {
         if (levels.isEmpty()) {
-            System.out.println("No active levels.");
+            System.out.println("Aktif seviye yok.");
             return;
         }
 
@@ -86,13 +86,13 @@ public class ReportService {
                     ? symbolEntry.getValue().descendingMap()
                     : symbolEntry.getValue();
             for (Map.Entry<Double, Integer> priceEntry : prices.entrySet()) {
-                System.out.printf("  Price %.2f -> Quantity %d%n", priceEntry.getKey(), priceEntry.getValue());
+                System.out.printf("  Fiyat %.2f -> Miktar %d%n", priceEntry.getKey(), priceEntry.getValue());
             }
         }
     }
 
     private String formatOrder(Order order) {
-        return String.format("%s %.2f x %d by %s",
+        return String.format("%s %.2f x %d / %s",
                 order.getSymbol(), order.getPrice(), order.getQuantity(), order.getUsername());
     }
 }

@@ -72,21 +72,21 @@ public class Trade {
 
     @Override
     public String toString() {
-        return "Trade #"
+        return "\u0130\u015flem #"
                 + tradeId
                 + " | "
                 + symbol
-                + " | Price: "
+                + " | Fiyat: "
                 + String.format("%.2f", price)
-                + " | Quantity: "
+                + " | Miktar: "
                 + quantity
-                + " | Buyer: "
+                + " | Al\u0131c\u0131: "
                 + buyerUsername
-                + " | Seller: "
+                + " | Sat\u0131c\u0131: "
                 + sellerUsername
-                + " | BuyOrder: "
+                + " | Al\u0131\u015fEmri: "
                 + buyOrderId
-                + " | SellOrder: "
+                + " | Sat\u0131\u015fEmri: "
                 + sellOrderId
                 + " | "
                 + timestamp;

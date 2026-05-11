@@ -86,7 +86,7 @@ public class OrderBookService {
             }
         }
 
-        actionHistory.push(new Action("ADD", order.getId(), "Added " + order.getType() + " order for " + order.getSymbol()));
+        actionHistory.push(new Action("EKLE", order.getId(), order.getSymbol() + " i\u00e7in " + order.getType() + " emri eklendi"));
     }
 
     public Optional<Order> searchOrderById(int orderId) {
@@ -105,7 +105,7 @@ public class OrderBookService {
         } else {
             removePriceLevel(sellPriceLevels, order);
         }
-        actionHistory.push(new Action("CANCEL", orderId, "Cancelled order " + orderId));
+        actionHistory.push(new Action("\u0130PTAL", orderId, orderId + " numaral\u0131 emir iptal edildi"));
         return true;
     }
 
@@ -163,9 +163,9 @@ public class OrderBookService {
         int rows = Math.max(buys.size(), sells.size());
 
         System.out.println();
-        System.out.println("BUY ORDERS                               SELL ORDERS");
+        System.out.println("ALI\u015e EM\u0130RLER\u0130                            SATI\u015e EM\u0130RLER\u0130");
         System.out.printf("%-8s %-10s %-12s %-8s    %-8s %-10s %-12s %-8s%n",
-                "Price", "Quantity", "User", "Symbol", "Price", "Quantity", "User", "Symbol");
+                "Fiyat", "Miktar", "Kullan\u0131c\u0131", "Sembol", "Fiyat", "Miktar", "Kullan\u0131c\u0131", "Sembol");
 
         for (int i = 0; i < rows; i++) {
             String buyText = "";
@@ -189,7 +189,7 @@ public class OrderBookService {
 
     public void displayTradeHistory() {
         if (tradeHistory.isEmpty()) {
-            System.out.println("No trades executed yet.");
+            System.out.println("Hen\u00fcz ger\u00e7ekle\u015fen i\u015flem yok.");
             return;
         }
         for (Trade trade : tradeHistory) {
@@ -274,7 +274,7 @@ public class OrderBookService {
         addTradeGraphEdge(buyOrder.getUsername(), sellOrder.getUsername(), matchedQuantity);
 
         System.out.printf(
-                "TRADE EXECUTED: %s | Price: %.2f | Quantity: %d | Buyer: %s | Seller: %s%n",
+                "\u0130\u015eLEM GER\u00c7EKLE\u015eT\u0130: %s | Fiyat: %.2f | Miktar: %d | Al\u0131c\u0131: %s | Sat\u0131c\u0131: %s%n",
                 trade.getSymbol(),
                 trade.getPrice(),
                 trade.getQuantity(),

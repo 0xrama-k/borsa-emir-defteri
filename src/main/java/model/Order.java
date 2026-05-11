@@ -85,7 +85,7 @@ public class Order {
 
     public void reduceQuantity(int executedQuantity) {
         if (executedQuantity < 0 || executedQuantity > quantity) {
-            throw new IllegalArgumentException("Executed quantity is invalid.");
+            throw new IllegalArgumentException("Ger\u00e7ekle\u015fen miktar ge\u00e7ersiz.");
         }
         quantity -= executedQuantity;
         if (quantity == 0) {
@@ -97,15 +97,15 @@ public class Order {
 
     @Override
     public String toString() {
-        return "Order{"
+        return "Emir{"
                 + "id=" + id
-                + ", user='" + username + '\''
-                + ", symbol='" + symbol + '\''
-                + ", type=" + type
-                + ", price=" + String.format("%.2f", price)
-                + ", quantity=" + quantity
-                + ", originalQuantity=" + originalQuantity
-                + ", status=" + status
+                + ", kullan\u0131c\u0131='" + username + '\''
+                + ", sembol='" + symbol + '\''
+                + ", t\u00fcr=" + type
+                + ", fiyat=" + String.format("%.2f", price)
+                + ", miktar=" + quantity
+                + ", ilkMiktar=" + originalQuantity
+                + ", durum=" + status
                 + '}';
     }
 }
